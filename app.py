@@ -38,22 +38,6 @@ try:
 except Exception as e:
     st.error(f"Knowledge Base Initialization Failed: {e}")
     st.stop()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # ---------------- CUSTOM CSS ----------------
 
 st.markdown("""
@@ -65,11 +49,16 @@ st.markdown("""
     color: #f1f5f9;
 }
 
-/* Hide Streamlit default menu/footer */
-#MainMenu, footer, header {
+/* Hide only Streamlit menu and footer */
+#MainMenu, footer {
     visibility: hidden;
 }
 
+/* Keep header visible for sidebar toggle */
+header {
+    visibility: visible;
+    background: transparent;
+}
 /* Main content */
 .block-container {
     padding-top: 2rem;
