@@ -7,6 +7,14 @@ from rag import PakistanLawRAG
 from config import TOP_K
 from vector_store import get_collection
 
+@st.cache_resource
+def get_assistant():
+    return PakistanLawRAG()
+
+
+@st.cache_data(ttl=600)
+def get_indexed_count():
+    return get_collection().count()
 
 # ---------------- PAGE CONFIG ----------------
 
