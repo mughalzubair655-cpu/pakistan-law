@@ -201,7 +201,7 @@ with st.sidebar:
     st.markdown("### 📚 Knowledge Base")
 
     try:
-        count = get_collection().count()
+       count = get_indexed_count()
         st.metric("Indexed Legal Chunks", count)
     except Exception:
         st.warning("Vector database is not ready.")
@@ -333,8 +333,7 @@ if question:
         try:
 
             with st.spinner("⚖️ Searching legal documents..."):
-
-                assistant = PakistanLawRAG()
+assistant = get_assistant()
 
                 answer, passages = assistant.ask(
                     question,
