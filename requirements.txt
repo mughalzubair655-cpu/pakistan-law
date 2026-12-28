@@ -2,6 +2,6 @@ streamlit
 groq
 python-dotenv
 pypdf
-chromadb
+chromadb==0.5.23
 sentence-transformers
 torch
